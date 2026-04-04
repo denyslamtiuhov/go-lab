@@ -21,3 +21,30 @@ func TestAverage(t *testing.T) {
 		t.Errorf("Expected 100, got %f", avg)
 	}
 }
+func TestBestStudent(t *testing.T) {
+	math := Subject{"Math", 5}
+
+	s1 := Student{
+		Name:   "A",
+		Course: 1,
+		Grades: map[Subject]int{
+			math: 80,
+		},
+	}
+
+	s2 := Student{
+		Name:   "B",
+		Course: 1,
+		Grades: map[Subject]int{
+			math: 100,
+		},
+	}
+
+	students := []Student{s1, s2}
+
+	best := BestStudent(students)
+
+	if best.Name != "B" {
+		t.Errorf("Expected B, got %s", best.Name)
+	}
+}
