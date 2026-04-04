@@ -8,10 +8,9 @@ import (
 	"lab3/service"
 )
 
-// створюємо service
 var studentService = service.NewStudentService()
 
-// POST /student
+// POST
 func CreateStudent(w http.ResponseWriter, r *http.Request) {
 	var student models.Student
 
@@ -27,10 +26,39 @@ func CreateStudent(w http.ResponseWriter, r *http.Request) {
 	json.NewEncoder(w).Encode(result)
 }
 
-// GET /students
+// GET всі
 func GetStudents(w http.ResponseWriter, r *http.Request) {
-	result := studentService.GetStudents()
+	students := studentService.GetStudents()
+
+	var response []models.StudentResponse
+
+	for _, s := range students {
+		avg := studentService.CalculateAverage(s)
+
+		response = append(response, models.StudentResponse{
+			Name:     s.Name,
+			Course:   s.Course,
+			Subjects: s.Subjects,
+			Average:  avg,
+		})
+	}
 
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(result)
+	json.NewEncoder(w).Encode(response)
+}
+
+// GET найкращий
+func GetBestStudent(w http.ResponseWriter, r *http.Request) {
+	s := studentService.GetBestStudent()
+	avg := studentService.CalculateAverage(s)
+
+	response := models.StudentResponse{
+		Name:     s.Name,
+		Course:   s.Course,
+		Subjects: s.Subjects,
+		Average:  avg,
+	}
+
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(response)
 }

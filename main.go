@@ -2,10 +2,10 @@ package main
 
 import (
 	"fmt"
+	"net/http"
+
 	"lab3/db"
 	"lab3/handlers"
-	"log"
-	"net/http"
 )
 
 func main() {
@@ -13,8 +13,8 @@ func main() {
 
 	http.HandleFunc("/student", handlers.CreateStudent)
 	http.HandleFunc("/students", handlers.GetStudents)
+	http.HandleFunc("/best-student", handlers.GetBestStudent)
 
 	fmt.Println("Server started at :8081")
-
-	log.Fatal(http.ListenAndServe(":8081", nil))
+	http.ListenAndServe(":8081", nil)
 }

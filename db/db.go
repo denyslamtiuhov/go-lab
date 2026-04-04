@@ -10,7 +10,7 @@ import (
 var DB *sql.DB
 
 func InitDB() {
-	connStr := "user=postgres password=1234 dbname=lab3 sslmode=disable"
+	connStr := "host=localhost port=5432 user=postgres password=1234 dbname=lab3test sslmode=disable"
 
 	var err error
 	DB, err = sql.Open("postgres", connStr)
@@ -22,4 +22,6 @@ func InitDB() {
 	if err != nil {
 		log.Fatal(err)
 	}
+
+	log.Println("Connected to database")
 }
