@@ -6,10 +6,13 @@ import (
 
 	"lab3/db"
 	"lab3/handlers"
+	"lab3/service"
 )
 
 func main() {
 	db.InitDB()
+
+	service.ImportCSV("students.csv")
 
 	http.HandleFunc("/student", handlers.CreateStudent)
 	http.HandleFunc("/students", handlers.GetStudents)

@@ -7,6 +7,7 @@ import (
 
 type StudentService struct {
 	students []models.Student
+	loaded   bool
 }
 
 func NewStudentService() *StudentService {
@@ -26,9 +27,45 @@ func (s *StudentService) AddStudent(student models.Student) models.Student {
 	return student
 }
 
-// отримати всіх (з slice)
+// отримати всіх
 func (s *StudentService) GetStudents() []models.Student {
-	return s.students
+	// ✅ якщо вже завантажено — повертаємо кеш
+	if s.loaded {
+		return s.students
+	}
+
+	rows, err := db.DB.Query("SELECT name, course, math, physics FROM students")
+	if err != nil {
+		return nil
+	}
+	defer rows.Close()
+
+	var students []models.Student
+
+	for rows.Next() {
+		var name string
+		var course, math, physics int
+
+		err := rows.Scan(&name, &course, &math, &physics)
+		if err != nil {
+			continue
+		}
+
+		students = append(students, models.Student{
+			Name:   name,
+			Course: course,
+			Subjects: []models.Subject{
+				{Name: "Math", Grade: math},
+				{Name: "Physics", Grade: physics},
+			},
+		})
+	}
+
+	// ✅ зберігаємо в кеш
+	s.students = students
+	s.loaded = true
+
+	return students
 }
 
 // середній бал

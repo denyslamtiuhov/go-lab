@@ -3,13 +3,15 @@ package service
 import (
 	"testing"
 
+	"lab3/db"
 	"lab3/models"
 
 	"github.com/stretchr/testify/require"
 )
 
-// 🟢 SUCCESS: додавання студента
+// SUCCESS: додавання студента
 func TestAddStudent_Success(t *testing.T) {
+
 	s := NewStudentService()
 
 	student := models.Student{
@@ -23,8 +25,9 @@ func TestAddStudent_Success(t *testing.T) {
 	require.Equal(t, 1, len(s.students))
 }
 
-// 🟢 SUCCESS: середній бал
+// SUCCESS: середній бал
 func TestCalculateAverage_Success(t *testing.T) {
+
 	s := NewStudentService()
 
 	student := models.Student{
@@ -40,8 +43,9 @@ func TestCalculateAverage_Success(t *testing.T) {
 	require.Equal(t, 86.0, avg)
 }
 
-// 🟢 SUCCESS: найкращий студент
+// SUCCESS: найкращий студент
 func TestGetBestStudent_Success(t *testing.T) {
+
 	s := NewStudentService()
 
 	s.students = []models.Student{
@@ -64,8 +68,9 @@ func TestGetBestStudent_Success(t *testing.T) {
 	require.Equal(t, "Denys", best.Name)
 }
 
-// 🔴 EDGE CASE: 0 кредитів
+// EDGE CASE: 0 кредитів
 func TestCalculateAverage_ZeroCredits(t *testing.T) {
+
 	s := NewStudentService()
 
 	student := models.Student{
@@ -78,11 +83,34 @@ func TestCalculateAverage_ZeroCredits(t *testing.T) {
 	require.Equal(t, 0.0, avg)
 }
 
-// 🔴 FAIL CASE: порожній список студентів
+// FAIL CASE: порожній список студентів
 func TestGetBestStudent_Empty(t *testing.T) {
+
 	s := NewStudentService()
 
 	best := s.GetBestStudent()
 
 	require.Equal(t, "", best.Name)
+}
+
+func BenchmarkGetStudents(b *testing.B) {
+	db.InitDB() // один раз
+
+	s := NewStudentService()
+
+	b.ResetTimer() //
+
+	for i := 0; i < b.N; i++ {
+		s.GetStudents()
+	}
+}
+
+func BenchmarkGetStudents_NoCache(b *testing.B) {
+	db.InitDB()
+	s := NewStudentService()
+
+	for i := 0; i < b.N; i++ {
+		s.loaded = false
+		_ = s.GetStudents()
+	}
 }

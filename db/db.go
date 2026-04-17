@@ -10,6 +10,10 @@ import (
 var DB *sql.DB
 
 func InitDB() {
+	if DB != nil {
+		return // вже ініціалізовано
+	}
+
 	connStr := "host=localhost port=5432 user=postgres password=1234 dbname=lab3test sslmode=disable"
 
 	var err error
