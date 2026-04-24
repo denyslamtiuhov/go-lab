@@ -61,7 +61,10 @@ func main() {
 
 	students := []Student{s1, s2}
 
-	best := BestStudent(students)
+best := BestStudent(students)
 
-	fmt.Println("Best student:", best.Name)
+fmt.Println("=== RESULT ===")
+fmt.Printf("Average of Anna: %.2f\n", s1.Average())
+fmt.Printf("Average of Ivan: %.2f\n", s2.Average())
+fmt.Println("Best student:", best.Name)
 }
